@@ -1,9 +1,9 @@
-const VER = 'v4';
+const VER = 'v5';
 const SHELL = 'shell-' + VER, RT = 'rt-' + VER;
 const PRE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 const LIB = 'https://cdn.jsdelivr.net/npm/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js';
 const SB_LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
-const FONT_CSS = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap';
+const FONT_CSS = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap';
 /* คำขอเหล่านี้ต้องไปที่เครือข่ายเสมอ ห้ามแคช */
 const NO_CACHE = ['finnhub.io', 'api.twelvedata.com', 'api.frankfurter.app', 'open.er-api.com', 'supabase.co', 'supabase.in', 'alphavantage.co'];
 const CACHEABLE = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net'];

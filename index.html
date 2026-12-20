@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>พอร์ตหุ้นสหรัฐ</title>
-<meta name="theme-color" content="#EEF2F1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0F1621" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#04060D">
+<meta name="color-scheme" content="dark">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,24 +13,14 @@
 <meta name="apple-mobile-web-app-title" content="พอร์ตหุ้นสหรัฐ">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#EEF2F1; --surface:#FFFFFF; --ink:#16233B; --muted:#5B6678; --line:#D5DCDD;
-  --gain:#0F7A5A; --loss:#C23B46; --accent:#2F4FA3; --chip:#E2E8EC;
+  --bg:#04060D; --surface:#0B1325; --ink:#E8F1FF; --muted:#9DB0D3; --line:#1F3556;
+  --gain:#34F5A8; --loss:#FF6B94; --accent:#5EE6FF; --chip:#14213D;
   --font:"IBM Plex Sans Thai","Noto Sans Thai","Leelawadee UI",Tahoma,sans-serif;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0F1621; --surface:#172131; --ink:#E7ECF3; --muted:#98A3B5; --line:#2A3547;
-    --gain:#3CC79A; --loss:#F07480; --accent:#8EA8F2; --chip:#223047;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0F1621; --surface:#172131; --ink:#E7ECF3; --muted:#98A3B5; --line:#2A3547;
-  --gain:#3CC79A; --loss:#F07480; --accent:#8EA8F2; --chip:#223047;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -158,7 +148,7 @@ dialog::backdrop{background:rgba(10,15,25,.55)}
 .fxb.live{color:var(--accent);border-color:var(--accent)}
 @keyframes fxflash{from{background:color-mix(in srgb,var(--accent) 30%,transparent)}to{background:transparent}}
 .flash{animation:fxflash 1.2s ease-out}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 .c,.thead{display:none}
 .pm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0 4px}
 .pm-grid label{display:flex;align-items:center;gap:6px;min-height:40px;cursor:pointer}
@@ -213,11 +203,188 @@ dialog::backdrop{background:rgba(10,15,25,.55)}
     .thead,.row-head{column-gap:8px}
   }
 }
+
+/* ===== ORBITAL THEME: อวกาศ + HUD เรืองแสง (ทับกฎด้านบนทั้งหมด วางไว้ท้ายสุดเสมอ) ===== */
+:root{
+  --edge:rgba(94,230,255,.24); --glow:rgba(34,211,238,.38); --accent2:#9B7BFF;
+  --panel:linear-gradient(155deg,rgba(21,36,70,.84),rgba(8,14,32,.9));
+  --display:"Orbitron","IBM Plex Sans Thai",sans-serif;
+  --stars1:0.0vw 92.1vh rgba(190,225,255,.7),21.1vw 72.9vh rgba(255,255,255,.5),32.9vw 75.2vh rgba(150,220,255,.8),54.3vw 68.5vh rgba(255,255,255,.5),81.7vw 24.2vh rgba(190,225,255,.7),70.8vw 69.8vh rgba(255,255,255,.85),68.4vw 46.8vh rgba(150,220,255,.8),80.7vw 12.3vh rgba(255,255,255,.5),92.3vw 68.9vh rgba(255,255,255,.5),57.7vw 91.2vh rgba(150,220,255,.8),37.2vw 33.5vh rgba(150,220,255,.8),33.2vw 15.3vh rgba(190,225,255,.7),42.8vw 29.5vh rgba(150,220,255,.8),55.7vw 72.9vh rgba(150,220,255,.8),5.9vw 27.3vh rgba(255,255,255,.5),50.9vw 42.1vh rgba(255,255,255,.85),90.9vw 5.5vh rgba(190,225,255,.7),34.4vw 66.4vh rgba(150,220,255,.8),51.5vw 16.6vh rgba(190,225,255,.7),28.4vw 36.4vh rgba(190,225,255,.7),33.3vw 53.2vh rgba(255,255,255,.5),23.3vw 90.6vh rgba(190,225,255,.7),86.3vw 63.5vh rgba(255,255,255,.5),51.6vw 50.5vh rgba(255,255,255,.5),94.0vw 39.7vh rgba(255,255,255,.5),25.1vw 58.7vh rgba(190,225,255,.7),33.1vw 39.1vh rgba(150,220,255,.8),87.8vw 11.1vh rgba(150,220,255,.8),7.8vw 40.7vh rgba(255,255,255,.85),7.8vw 99.6vh rgba(255,255,255,.85),63.2vw 14.4vh rgba(190,225,255,.7),59.3vw 13.8vh rgba(150,220,255,.8),88.5vw 89.1vh rgba(150,220,255,.8),90.8vw 76.1vh rgba(190,225,255,.7),1.0vw 24.8vh rgba(255,255,255,.85),0.2vw 61.7vh rgba(255,255,255,.85),74.1vw 48.9vh rgba(255,255,255,.5),23.8vw 88.2vh rgba(255,255,255,.85),37.4vw 89.4vh rgba(255,255,255,.85),48.9vw 0.3vh rgba(150,220,255,.8),63.7vw 92.2vh rgba(255,255,255,.85),90.0vw 18.8vh rgba(150,220,255,.8),56.5vw 67.9vh rgba(190,225,255,.7),22.3vw 20.9vh rgba(255,255,255,.5),5.2vw 76.9vh rgba(255,255,255,.5),71.4vw 49.8vh rgba(255,255,255,.85);
+  --stars2:11.0vw 91.9vh #5EE6FF,68.8vw 89.3vh #5EE6FF,88.3vw 86.1vh #7FB2FF,95.4vw 76.5vh #9B7BFF,24.8vw 72.8vh #7FB2FF,39.8vw 23.5vh #9B7BFF,88.7vw 55.9vh #9B7BFF,62.2vw 73.5vh #9B7BFF,72.5vw 42.3vh #5EE6FF,31.2vw 98.5vh #7FB2FF,63.2vw 87.2vh #7FB2FF,20.0vw 64.5vh #5EE6FF,49.7vw 55.7vh #7FB2FF,94.6vw 48.2vh #5EE6FF,44.7vw 16.6vh #FFFFFF,52.2vw 56.2vh #FFFFFF;
+}
+html{color-scheme:dark;min-height:100%;background-attachment:fixed;
+  background-color:var(--bg);
+  background-image:radial-gradient(900px 520px at 85% -8%,rgba(139,92,246,.26),transparent 62%),radial-gradient(800px 480px at -5% 6%,rgba(34,211,238,.17),transparent 58%)}
+body{background:transparent;position:relative;min-height:100vh}
+body::before,body::after{content:"";position:fixed;left:0;top:0;border-radius:50%;pointer-events:none;z-index:-1}
+body::before{width:1px;height:1px;box-shadow:var(--stars1);animation:twinkle 5s ease-in-out infinite alternate}
+body::after{width:2px;height:2px;box-shadow:var(--stars2);animation:twinkle 7s ease-in-out -3s infinite alternate}
+@keyframes twinkle{from{opacity:.35}to{opacity:1}}
+body.booting{overflow:hidden}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;box-shadow:0 0 0 4px rgba(94,230,255,.2)}
+
+.topbar h1{display:flex;align-items:center;gap:10px;font-weight:700;color:#fff;text-shadow:0 0 14px var(--glow)}
+.logo{width:30px;height:30px;flex:none;overflow:visible}
+.logo .lr{fill:none;stroke:var(--accent2);stroke-width:1.4;transform-origin:center;transform-box:fill-box;animation:spin 9s linear infinite}
+.logo .lg{fill:none;stroke:var(--accent);stroke-width:1.4}
+.logo .ld{fill:var(--accent)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.hero,.block,.ledger{position:relative;border:1px solid var(--edge);border-radius:18px;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,-40%),rgba(94,230,255,.14),transparent 65%),var(--panel);
+  box-shadow:0 10px 34px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.05)}
+.hero{padding:20px 18px 18px;margin-bottom:14px}
+.hero::before,.hero::after{content:"";position:absolute;width:16px;height:16px;border:2px solid var(--accent);opacity:.75;pointer-events:none}
+.hero::before{top:9px;left:9px;border-right:0;border-bottom:0;border-top-left-radius:7px}
+.hero::after{bottom:9px;right:9px;border-left:0;border-top:0;border-bottom-right-radius:7px}
+.hero-label{color:var(--accent);font-size:.8rem;font-weight:600}
+.hero-value{font-family:var(--display);font-weight:700;font-size:clamp(1.85rem,8.4vw,2.9rem);color:#fff;letter-spacing:.01em;
+  text-shadow:0 0 22px rgba(94,230,255,.5);overflow-wrap:anywhere}
+.hero-value small{font-family:var(--font);text-shadow:none;color:var(--muted)}
+.split-bar span{box-shadow:0 0 12px -2px currentColor}
+.fxb{border-color:var(--edge)}
+.fxb.live{color:var(--gain);border-color:var(--gain);box-shadow:0 0 10px -2px var(--gain)}
+.fxb.live::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:1px;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+
+.btn{background:rgba(14,24,48,.7);border-color:var(--edge);transition:border-color .2s,box-shadow .2s,background .2s}
+.btn.primary{background:linear-gradient(135deg,#22D3EE,#8B5CF6);color:#04060D;border-color:transparent;font-weight:700}
+.btn.danger{background:transparent}
+.chip{border-color:var(--edge);transition:border-color .2s,box-shadow .2s,background .2s}
+.chip[aria-pressed="true"]{background:rgba(34,211,238,.16);color:#fff;border-color:var(--accent);box-shadow:0 0 14px rgba(34,211,238,.28)}
+@media (hover:hover){
+  .btn:not(:disabled):hover{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 18px var(--glow)}
+  .btn.primary:not(:disabled):hover{box-shadow:0 0 24px rgba(34,211,238,.6)}
+  .btn.danger:not(:disabled):hover{border-color:var(--loss);box-shadow:0 0 0 1px var(--loss),0 0 18px rgba(255,107,148,.35)}
+  .chip:hover{border-color:var(--accent)}
+  .row-head:hover{background:rgba(34,211,238,.07)}
+}
+.row-head{transition:background .2s}
+.row-head:active{background:rgba(34,211,238,.1)}
+.row+.row,.sr-row,.cal-m{border-color:var(--line)}
+.p1{background:linear-gradient(135deg,#22D3EE,#8B5CF6);color:#04060D}
+.p2{border-color:var(--accent);color:var(--accent)}
+select,input,textarea{background:rgba(7,12,28,.85);border-color:var(--line);transition:border-color .2s,box-shadow .2s}
+select:focus,input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(94,230,255,.18);outline:0}
+.bar-track{background:#0F1A33}
+.donut{filter:drop-shadow(0 0 10px rgba(34,211,238,.28))}
+.cal-m{border-color:var(--line)}
+
+nav.tabs{background:rgba(6,11,24,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:var(--edge)}
+nav.tabs button{transition:color .2s,text-shadow .2s}
+nav.tabs button[aria-current="page"]{color:#fff;text-shadow:0 0 10px var(--glow);box-shadow:inset 0 3px 0 var(--accent),0 -10px 24px -12px var(--glow)}
+@media (min-width:960px){nav.tabs button[aria-current="page"]{box-shadow:inset 0 -3px 0 var(--accent),0 10px 24px -12px var(--glow)}
+  .hero-value{font-size:2rem} .hero{margin-bottom:0}}
+@media (min-width:1200px){.hero-value{font-size:2.35rem}}
+
+dialog{background:linear-gradient(160deg,#101C3A,#0A1124);border:1px solid var(--edge);box-shadow:0 0 44px rgba(34,211,238,.2)}
+dialog::backdrop{background:rgba(2,4,12,.74);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.dlg-actions{background:#0A1124}
+#toast{background:rgba(9,16,36,.95);color:var(--ink);border:1px solid var(--accent);box-shadow:0 0 22px var(--glow)}
+.chart-box{background:var(--surface);border-color:var(--edge);box-shadow:0 0 30px -8px var(--glow)}
+.offline{background:rgba(255,107,148,.14);border:1px solid var(--loss)}
+
+#view.enter{animation:rise .4s cubic-bezier(.2,.7,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* หน้าโหลด: โลกไซไฟ หมุนได้ โคจรด้วยดาวเทียม และเอียงตามนิ้ว/เมาส์ */
+#boot{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  padding:24px;text-align:center;cursor:pointer;overflow:hidden;color:var(--ink);
+  background:radial-gradient(720px 520px at 50% 40%,rgba(36,64,170,.38),transparent 70%),#03050B;
+  transition:opacity .55s ease,visibility .55s}
+#boot.out{opacity:0;visibility:hidden}
+#boot::before,#boot::after{content:"";position:absolute;left:0;top:0;border-radius:50%;pointer-events:none}
+#boot::before{width:1px;height:1px;box-shadow:var(--stars1);animation:twinkle 4s ease-in-out infinite alternate}
+#boot::after{width:2px;height:2px;box-shadow:var(--stars2);animation:twinkle 6s ease-in-out -2s infinite alternate}
+.boot-globe{position:relative;width:min(66vw,320px);aspect-ratio:1;perspective:800px;z-index:1}
+.boot-globe svg{width:100%;height:100%;overflow:visible;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s ease-out;
+  filter:drop-shadow(0 0 26px rgba(34,211,238,.5))}
+.boot-sweep{position:absolute;inset:-9%;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 0deg,transparent 0 290deg,rgba(34,211,238,.4) 360deg);
+  -webkit-mask:radial-gradient(circle,transparent 61%,#000 62%,#000 66%,transparent 67%);mask:radial-gradient(circle,transparent 61%,#000 62%,#000 66%,transparent 67%);
+  animation:spin 3.4s linear infinite}
+.g-sph{fill:url(#bootGrad);stroke:rgba(94,230,255,.6);stroke-width:1.2}
+.g-lat ellipse{fill:none;stroke:rgba(94,230,255,.32);stroke-width:.8}
+.g-mer ellipse{fill:none;stroke:rgba(94,230,255,.78);stroke-width:1;transform-box:fill-box;transform-origin:center;animation:mer 7.2s infinite}
+.g-mer ellipse:nth-child(2){animation-delay:-1.2s} .g-mer ellipse:nth-child(3){animation-delay:-2.4s}
+.g-mer ellipse:nth-child(4){animation-delay:-3.6s} .g-mer ellipse:nth-child(5){animation-delay:-4.8s} .g-mer ellipse:nth-child(6){animation-delay:-6s}
+@keyframes mer{0%{transform:scaleX(1);animation-timing-function:ease-in}50%{transform:scaleX(.02);animation-timing-function:ease-out}100%{transform:scaleX(1)}}
+.g-ring{fill:none;stroke:rgba(155,123,255,.55);stroke-width:1;stroke-dasharray:2 7}
+.g-core{fill:#5EE6FF;opacity:.9;animation:pulse 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.sx,.sy{transform-box:fill-box}
+.sx{animation:sx 4.2s cubic-bezier(.37,0,.63,1) infinite alternate}
+.sy{animation:sy 4.2s cubic-bezier(.37,0,.63,1) -2.1s infinite alternate}
+.sx.b{animation-duration:6.4s} .sy.b{animation-duration:6.4s;animation-delay:-3.2s}
+@keyframes sx{from{transform:translateX(-112px)}to{transform:translateX(112px)}}
+@keyframes sy{from{transform:translateY(-32px)}to{transform:translateY(32px)}}
+.g-sat{fill:#5EE6FF;filter:drop-shadow(0 0 4px #5EE6FF)} .g-sat.v{fill:#B9A4FF;filter:drop-shadow(0 0 4px #9B7BFF)}
+.boot-title{font-family:var(--display);font-weight:800;font-size:clamp(1.05rem,5vw,1.5rem);letter-spacing:.32em;color:#fff;text-shadow:0 0 18px var(--glow);z-index:1;padding-left:.32em}
+.boot-title span{display:block;font-weight:600;font-size:.52em;letter-spacing:.5em;color:var(--accent);margin-top:6px;padding-left:.5em}
+.boot-msg{margin:0;min-height:1.5em;color:var(--muted);font-size:.92rem;z-index:1}
+.boot-bar{width:min(70vw,280px);height:4px;border-radius:2px;background:#10203F;overflow:hidden;z-index:1}
+.boot-bar i{display:block;height:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#22D3EE,#8B5CF6);box-shadow:0 0 12px var(--glow);animation:bootload 1.9s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes bootload{to{transform:scaleX(1)}}
+.boot-skip{margin:0;font-size:.78rem;color:var(--muted);opacity:.85;z-index:1}
+@media (prefers-reduced-motion:reduce){.boot-bar i{transform:scaleX(1)}.boot-globe svg{transition:none}}
 </style>
 </head>
-<body>
+<body class="booting">
+<div id="boot" role="status" aria-live="polite" aria-label="กำลังโหลดพอร์ต">
+  <div class="boot-globe">
+    <div class="boot-sweep"></div>
+    <svg viewBox="-125 -125 250 250" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id="bootGrad" cx="34%" cy="30%" r="80%">
+          <stop offset="0" stop-color="#5EE6FF" stop-opacity=".5"/><stop offset=".55" stop-color="#1B3A8A" stop-opacity=".38"/><stop offset="1" stop-color="#050A1A" stop-opacity=".92"/>
+        </radialGradient>
+      </defs>
+      <circle class="g-sph" r="70"/>
+      <g class="g-lat">
+        <ellipse cx="0" cy="0" rx="70" ry="15"/>
+        <ellipse cx="0" cy="35" rx="60.6" ry="13"/><ellipse cx="0" cy="-35" rx="60.6" ry="13"/>
+        <ellipse cx="0" cy="60.6" rx="35" ry="7.5"/><ellipse cx="0" cy="-60.6" rx="35" ry="7.5"/>
+      </g>
+      <g class="g-mer"><ellipse rx="70" ry="70"/><ellipse rx="70" ry="70"/><ellipse rx="70" ry="70"/><ellipse rx="70" ry="70"/><ellipse rx="70" ry="70"/><ellipse rx="70" ry="70"/></g>
+      <circle class="g-core" r="5"/>
+      <g transform="rotate(-22)"><ellipse class="g-ring" rx="112" ry="32"/><g class="sx"><g class="sy"><circle class="g-sat" r="4"/></g></g></g>
+      <g transform="rotate(28)"><ellipse class="g-ring" rx="112" ry="32"/><g class="sx b"><g class="sy b"><circle class="g-sat v" r="3.4"/></g></g></g>
+    </svg>
+  </div>
+  <div class="boot-title">ORBITAL<span>PORTFOLIO</span></div>
+  <p class="boot-msg" id="bootMsg">เชื่อมต่อดาวเทียมตลาด…</p>
+  <div class="boot-bar"><i></i></div>
+  <p class="boot-skip">แตะเพื่อข้าม</p>
+</div>
+<script>
+(() => {
+  const b = document.getElementById('boot'); if(!b) return;
+  const KEY = 'usportfolio:boot';
+  let seen = false; try{ seen = sessionStorage.getItem(KEY) === '1'; }catch(e){}
+  if(seen){ b.remove(); document.body.classList.remove('booting'); return; }
+  try{ sessionStorage.setItem(KEY, '1'); }catch(e){}
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches, minMs = rm ? 500 : 2000, t0 = Date.now();
+  const msgs = ['เชื่อมต่อดาวเทียมตลาด…', 'สแกนพอร์ตการลงทุน…', 'ซิงก์ค่าเงิน USD/THB…', 'คำนวณวงโคจรผลตอบแทน…', 'พร้อมขึ้นบิน'];
+  const m = document.getElementById('bootMsg'); let i = 0;
+  const mt = rm ? 0 : setInterval(() => { i = Math.min(i + 1, msgs.length - 1); m.textContent = msgs[i]; }, 420);
+  let done = false;
+  const close = () => {
+    if(done) return; done = true; clearInterval(mt); m.textContent = msgs[msgs.length - 1];
+    b.classList.add('out'); document.body.classList.remove('booting');
+    setTimeout(() => b.remove(), 700);
+  };
+  const ready = () => setTimeout(close, Math.max(0, minMs - (Date.now() - t0)));
+  (document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]) : Promise.resolve()).then(ready);
+  setTimeout(close, 4500);
+  b.addEventListener('click', close);
+  addEventListener('keydown', e => { if(!done && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) close(); });
+  if(!rm) b.addEventListener('pointermove', e => {
+    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+    b.style.setProperty('--ry', (x * 36).toFixed(1) + 'deg'); b.style.setProperty('--rx', (-y * 30).toFixed(1) + 'deg');
+  });
+})();
+</script>
 <header class="topbar">
-  <h1>พอร์ตหุ้นสหรัฐ</h1>
+  <h1><svg class="logo" viewBox="-16 -16 32 32" aria-hidden="true" focusable="false"><circle class="lg" r="9"/><ellipse class="lg" rx="9" ry="3.4"/><ellipse class="lr" rx="15" ry="5.5" transform="rotate(-24)"/><circle class="ld" cx="12" cy="-6" r="1.7"/></svg>พอร์ตหุ้นสหรัฐ</h1>
   <button class="btn" id="refreshBtn" data-act="refresh">อัปเดตราคา</button>
 </header>
 <div id="offline" class="offline" role="status" hidden></div>
@@ -520,7 +687,7 @@ function calHTML(){
 function viewOver(){
   const {rows,t} = totals();
   if(!rows.length || !t.vTHB) return '<div class="empty muted">ยังไม่มีข้อมูลให้สรุป</div>';
-  const pal = ['#2F4FA3','#0F7A5A','#C98A1B','#8A4FB0','#C23B46','#3B8EA5','#6B7A8F','#A0522D'];
+  const pal = ['#22D3EE','#34F5A8','#FBBF24','#A78BFA','#FF6B94','#60A5FA','#F472B6','#94A3B8'];
   const g = {};
   rows.forEach(({h,c}) => { const k = h.type==='ETF' ? 'ETF' : (h.sector||'ไม่ระบุ'); g[k] = (g[k]||0) + c.vTHB; });
   const groups = Object.entries(g).sort((a,b)=>b[1]-a[1]);
@@ -1147,7 +1314,7 @@ async function drawChart(){
     vs.setData(vis.map(b => ({time:b.time, value:b.volume, color:(b.close >= b.open ? up : dn) + '55'})));
   }
   if(chartOpts.ma){
-    [[50, v('--accent')], [200, '#C98A1B']].forEach(([p,c]) => {
+    [[50, v('--accent')], [200, '#FBBF24']].forEach(([p,c]) => {
       const m = sma(series, p).filter(x => x.time >= cut);
       if(m.length){
         const ls = chart.addLineSeries({color:c, lineWidth:2, priceLineVisible:false, lastValueVisible:false, crosshairMarkerVisible:false});
@@ -1617,7 +1784,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if(!b) return;
   const id = b.dataset.id;
   switch(b.dataset.act){
-    case 'tab': tab = b.dataset.tab; render(); window.scrollTo(0,0); break;
+    case 'tab': tab = b.dataset.tab; render(); window.scrollTo(0,0); enterView(); break;
     case 'toggle': openIds.has(id) ? openIds.delete(id) : openIds.add(id); render(); break;
     case 'filter': filter = b.dataset.v; render(); break;
     case 'add': openForm(); break;
@@ -1673,6 +1840,23 @@ window.addEventListener('online', updateOffline);
 window.addEventListener('offline', updateOffline);
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol))
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+/* เอฟเฟกต์ธีมอวกาศ: เปลี่ยนแท็บมีแอนิเมชัน และการ์ดมีแสงตามนิ้ว/เมาส์ */
+function enterView(){
+  const v = $('#view'); v.classList.remove('enter'); void v.offsetWidth; v.classList.add('enter');
+  v.addEventListener('animationend', () => v.classList.remove('enter'), {once:true});
+}
+{
+  let raf = 0, last = null;
+  document.addEventListener('pointermove', e => {
+    last = e; if(raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0; const c = last.target.closest && last.target.closest('.hero,.block,.ledger'); if(!c) return;
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (last.clientX - r.left) + 'px'); c.style.setProperty('--my', (last.clientY - r.top) + 'px');
+    });
+  }, {passive:true});
+}
 
 /* วาดค่าเงินที่ค้างไว้เมื่อปิดฟอร์มหรือเลิกพิมพ์ */
 const fxFlush = () => { if(fxPending) setTimeout(() => fxPaint(true), 0); };
