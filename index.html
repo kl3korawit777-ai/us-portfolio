@@ -216,9 +216,17 @@ html{color-scheme:dark;min-height:100%;background-attachment:fixed;
   background-color:var(--bg);
   background-image:radial-gradient(900px 520px at 85% -8%,rgba(139,92,246,.26),transparent 62%),radial-gradient(800px 480px at -5% 6%,rgba(34,211,238,.17),transparent 58%)}
 body{background:transparent;position:relative;min-height:100vh}
-body::before,body::after{content:"";position:fixed;left:0;top:0;border-radius:50%;pointer-events:none;z-index:-1}
-body::before{width:1px;height:1px;box-shadow:var(--stars1);animation:twinkle 5s ease-in-out infinite alternate}
-body::after{width:2px;height:2px;box-shadow:var(--stars2);animation:twinkle 7s ease-in-out -3s infinite alternate}
+#space{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+#space .lay{position:absolute;left:0;top:0;width:100%;height:200vh;animation:drift 140s linear infinite;will-change:transform}
+#space .lay.f{animation-duration:80s}
+#space .lay i{position:absolute;left:0;top:0;width:1px;height:1px;border-radius:50%;box-shadow:var(--stars1);animation:twinkle 5s ease-in-out infinite alternate}
+#space .lay.f i{width:2px;height:2px;box-shadow:var(--stars2);animation-duration:7s}
+#space .lay i+i{top:100vh}
+@keyframes drift{to{transform:translateY(-100vh)}}
+#space .shoot{position:absolute;width:140px;height:2px;border-radius:2px;opacity:0;transform:rotate(28deg);
+  background:linear-gradient(90deg,transparent,rgba(94,230,255,.9),#fff);animation:shoot 9s ease-in infinite}
+#space .shoot.s2{animation-delay:-4.5s;animation-duration:13s}
+@keyframes shoot{0%,86%{opacity:0;transform:translate(0,0) rotate(28deg)}88%{opacity:1}100%{opacity:0;transform:translate(46vw,26vw) rotate(28deg)}}
 @keyframes twinkle{from{opacity:.35}to{opacity:1}}
 body.booting{overflow:hidden}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;box-shadow:0 0 0 4px rgba(94,230,255,.2)}
@@ -329,6 +337,7 @@ dialog::backdrop{background:rgba(2,4,12,.74);-webkit-backdrop-filter:blur(4px);b
 </style>
 </head>
 <body class="booting">
+<div id="space" aria-hidden="true"><div class="lay"><i></i><i></i></div><div class="lay f"><i></i><i></i></div><span class="shoot" style="left:8vw;top:6vh"></span><span class="shoot s2" style="left:40vw;top:2vh"></span></div>
 <div id="boot" role="status" aria-live="polite" aria-label="กำลังโหลดพอร์ต">
   <div class="boot-globe">
     <div class="boot-sweep"></div>
